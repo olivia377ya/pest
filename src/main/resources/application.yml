@@ -1,0 +1,53 @@
+server:
+  port: 8080
+# 接口文档配置
+knife4j:
+  enable: true
+  openapi:
+    title: "接口文档"
+    version: 1.0
+    group:
+      default:
+        api-rule: package
+        api-rule-resources:
+          - com.yupi.yupicturebackend.controller
+
+#配置数据库
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/pest_db
+    username: root
+    password: 2021
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+# MyBatis 核心配置
+mybatis:
+  # 指定Mapper XML文件路径（对应resources/mapper/*.xml）
+  mapper-locations: classpath:mapper/*.xml
+  # 指定实体类包路径（扫描com.pest.pestweb.entity下的实体）
+  type-aliases-package: com.pest.pestweb.entity
+  # 开启驼峰命名自动转换
+  configuration:
+    map-underscore-to-camel-case: true
+    # 打印SQL日志（开发调试用，生产可注释）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 分页插件 PageHelper 配置
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true       # 分页参数合理化（页码<=0查第1页，超出总页数查最后一页）
+  support-methods-arguments: true
+  params: count=countSql
+
+
+
+# 模型配置（自己定义）
+pest:
+  detection:
+    model-path: model/best.onnx
+    confidence-threshold: 0.5
+    iou-threshold: 0.45
+    input-size: 640
